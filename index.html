@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Operazione Cyber-Scudo</title>
+<meta name="claude:search" content="Escape room digitale per la scuola media sull'educazione ai media: le squadre aprono quattro buste segrete (clickbait, fake news, phishing, catene WhatsApp), risolvono enigmi e inseriscono codici per sbloccare il firewall e sconfiggere l'hacker Mr. Glitch. Ha l'aspetto di un fascicolo investigativo su una scrivania scura, con buste color manila, timbri rossi e un timer da 50 minuti. Simile a un Genially escape room o a un gioco di educazione civica digitale.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=IBM+Plex+Sans:wght@400;600;700&family=IBM+Plex+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#17212b;--desk:#1f2c38;--ink:#f3efe6;--mute:#b7c0c8;--manila:#e8cd93;--manila2:#d9b671;--paper:#fbf7ee;--pink:#151515;--red:#e2383f;--ok:#5bd69a;--line:#33475a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+body{background-image:radial-gradient(circle at 20% 0%,#24384a 0,transparent 55%),radial-gradient(circle at 100% 100%,#1b2a37 0,transparent 50%)}
+h1,h2,h3{font-family:"Special Elite","Courier New",monospace;font-weight:400;line-height:1.05;margin:0 0 .4em}
+h1{font-size:clamp(34px,6vw,54px)}h2{font-size:clamp(28px,4.5vw,42px)}h3{font-size:22px}
+p{margin:0 0 .8em}
+button,input{font:inherit}
+button{cursor:pointer;border:0;border-radius:10px;min-height:44px;padding:10px 18px;font-weight:700;background:var(--manila);color:#1d1a12}
+button:hover{background:#f2dba8}
+button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid #8fd3ff;outline-offset:3px}
+button.red{background:var(--red);color:#fff}button.red:hover{background:#f04b52}
+button.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}button.ghost:hover{background:#ffffff12}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header.bar{position:sticky;top:0;z-index:5;background:#121a22ee;backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+header.bar .wrap{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding-block:8px}
+.brand{font-family:"Special Elite",monospace;font-size:20px;margin-right:auto}
+.timer{font:700 26px/1 "IBM Plex Mono",monospace;padding:8px 14px;border-radius:10px;background:#0c1218;border:1.5px solid var(--line);letter-spacing:.04em}
+.timer.low{color:var(--red);border-color:var(--red)}
+.codes{display:flex;gap:6px}
+.chip{font:700 14px/1 "IBM Plex Mono",monospace;padding:8px 10px;border-radius:8px;background:#0c1218;border:1.5px dashed var(--line);color:var(--mute)}
+.chip.on{border-style:solid;border-color:var(--manila);color:var(--manila)}
+main{padding:28px 0 60px}
+.intro{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:center;min-height:calc(100vh - 140px)}
+.intro .art{background:var(--desk);border-radius:20px;padding:12px;border:1px solid var(--line)}
+.intro .art svg{width:100%;height:auto;display:block}
+.stamp{display:inline-block;font-family:"Special Elite",monospace;color:var(--red);border:3px solid var(--red);padding:4px 12px;transform:rotate(-4deg);font-size:18px;margin-bottom:16px}
+.lead{font-size:19px;color:var(--ink)}
+.field{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+.field input{flex:1 1 220px;min-height:48px;border-radius:10px;border:1.5px solid var(--line);background:#0c1218;color:var(--ink);padding:10px 14px;font-size:17px}
+.small{font-size:14px;color:var(--mute)}
+.hub{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:22px;margin-top:22px}
+.env{position:relative;background:none;padding:0;border-radius:14px;text-align:left;color:var(--ink);font-weight:400}
+.env:hover{background:none;transform:translateY(-4px) rotate(-.5deg)}
+.env{transition:transform .2s}
+.env svg{width:100%;height:auto;display:block;filter:drop-shadow(0 10px 18px #0007)}
+.env .cap{display:block;padding:10px 4px 0}
+.env .cap b{font-family:"Special Elite",monospace;font-size:21px;font-weight:400;display:block}
+.hubfoot{margin-top:34px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;background:var(--desk);border:1px solid var(--line);border-radius:16px;padding:18px 22px}
+.mission{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:26px;align-items:start}
+.sheet{background:var(--paper);color:#1d1a12;border-radius:6px 6px 16px 16px;padding:26px clamp(16px,3vw,32px);box-shadow:0 18px 40px #0008;position:relative}
+.sheet h2{color:#1d1a12}
+.sheet .tag{font:700 13px "IBM Plex Mono",monospace;color:var(--red);margin-bottom:6px}
+.side{position:sticky;top:90px;display:grid;gap:16px}
+.panel{background:var(--desk);border:1px solid var(--line);border-radius:16px;padding:20px}
+.task{font-weight:600}
+.codein{display:flex;gap:10px;flex-wrap:wrap}
+.codein input{width:7.5ch;flex:1 1 7.5ch;text-align:center;font:700 34px/1 "IBM Plex Mono",monospace;letter-spacing:.25em;padding:10px 6px 10px 14px;border-radius:10px;border:2px solid var(--manila);background:#0c1218;color:var(--manila);min-height:60px}
+.msg{min-height:1.6em;margin-top:10px;font-weight:700}
+.msg.bad{color:#ff7b80}.msg.good{color:var(--ok)}
+.hint{background:#fff3c4;color:#3a2e05;border-radius:10px;padding:12px 14px;margin-top:12px}
+.back{margin-bottom:18px}
+.opt{display:flex;gap:14px;align-items:flex-start;width:100%;text-align:left;background:#fff;color:#1d1a12;border:2px solid #d8d0bd;border-radius:12px;padding:14px 16px;margin-bottom:10px;font-weight:400}
+.opt:hover{background:#fffaf0;border-color:#b9ad8f}
+.opt .n{flex:none;font:700 18px/1 "IBM Plex Mono",monospace;background:#1d1a12;color:#fff;border-radius:8px;padding:8px 10px}
+.opt.on{border-color:var(--red);background:#ffe9e9}
+.opt.on .n{background:var(--red)}
+.opt .mark{margin-left:auto;flex:none;font:700 12px "IBM Plex Mono",monospace;color:var(--red);visibility:hidden}
+.opt.on .mark{visibility:visible}
+.news{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
+.card{background:#fff;color:#1d1a12;border:2px solid #d8d0bd;border-radius:12px;padding:14px;text-align:left;font-weight:400;display:flex;flex-direction:column;gap:8px}
+.card:hover{background:#fffaf0}
+.card .h{font:700 13px "IBM Plex Mono",monospace;color:#6b5f45}
+.card .src{font-size:14px;background:#f1ece0;border-radius:8px;padding:8px 10px;display:none}
+.card.open .src{display:block}
+.card .more{font-size:13px;color:#8a1f24;font-weight:700}
+.card.open .more{display:none}
+table.fc{width:100%;border-collapse:collapse;margin-top:16px;font-size:16px}
+table.fc td{padding:9px 8px;border-top:1px solid #ddd3bd}
+table.fc td:last-child{font:700 20px "IBM Plex Mono",monospace;text-align:right;color:var(--red);width:3em}
+.mail{border:1.5px solid #cfc6b0;border-radius:12px;overflow:hidden;background:#fff}
+.mail .row{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-bottom:1px solid #eee5d2;cursor:pointer;width:100%;text-align:left;background:#fff;color:#1d1a12;font-weight:400;border-radius:0}
+.mail .row:hover{background:#fffaf0}
+.mail .row.on{background:#ffe9e9;box-shadow:inset 4px 0 0 var(--red)}
+.mail .row .n{flex:none;font:700 15px/1 "IBM Plex Mono",monospace;background:#1d1a12;color:#fff;border-radius:50%;width:30px;height:30px;display:grid;place-items:center}
+.mail .row.on .n{background:var(--red)}
+.mail .row .k{flex:none;width:6.5em;color:#6b5f45;font-size:14px;padding-top:3px}
+.mail .row code{font:600 15px "IBM Plex Mono",monospace;overflow-wrap:anywhere}
+.mail .top{background:#efe9dc;padding:8px 14px;font:700 13px "IBM Plex Mono",monospace;color:#6b5f45}
+.chat{background:#e7ded3;border-radius:14px;padding:16px;background-image:radial-gradient(#d8cdbf 1px,transparent 1px);background-size:14px 14px}
+.chathead{display:flex;gap:10px;align-items:center;background:#1f5d50;color:#fff;margin:-16px -16px 14px;padding:10px 14px;border-radius:14px 14px 0 0;font-weight:700}
+.chathead .av{width:34px;height:34px;border-radius:50%;background:#e2383f;display:grid;place-items:center;font-family:"IBM Plex Mono",monospace}
+.bub{background:#fff;color:#1d1a12;border-radius:0 12px 12px 12px;padding:10px 14px;max-width:92%;margin-bottom:8px;box-shadow:0 1px 1px #0002}
+.bub .who{font-size:13px;color:#c0392b;font-weight:700}
+.bub .tm{font-size:11px;color:#888;text-align:right}
+.part{margin:16px 0 22px}
+.part .lbl{font:700 14px "IBM Plex Mono",monospace;color:#6b5f45;margin-bottom:8px}
+.fw{max-width:760px;margin:0 auto;text-align:center}
+.sum{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;font:700 clamp(22px,4vw,34px) "IBM Plex Mono",monospace;margin:18px 0 22px}
+.sum span.c{background:#0c1218;border:2px solid var(--manila);color:var(--manila);border-radius:10px;padding:6px 12px}
+.sum span.c.miss{border-style:dashed;color:var(--mute);border-color:var(--line)}
+.pad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:330px;margin:16px auto 0}
+.pad button{font:700 26px "IBM Plex Mono",monospace;min-height:64px;background:#0c1218;color:var(--ink);border:1.5px solid var(--line)}
+.pad button:hover{background:#1a2632}
+.pad button.go{background:var(--red);color:#fff;border-color:var(--red);font-size:18px}
+.screen{font:700 44px/1 "IBM Plex Mono",monospace;letter-spacing:.3em;background:#0c1218;border:2px solid var(--line);border-radius:12px;padding:18px 10px 18px 24px;max-width:330px;margin:0 auto;color:var(--manila);min-height:84px}
+.lock svg{width:min(220px,50vw);height:auto}
+.win{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+.cert{background:var(--paper);color:#1d1a12;border-radius:8px;padding:28px;text-align:center;border:10px double var(--manila2);box-shadow:0 18px 40px #0008}
+.cert h2{color:#1d1a12;font-size:clamp(26px,4vw,38px)}
+.cert .team{font-family:"Special Elite",monospace;font-size:clamp(26px,4vw,36px);color:var(--red);border-bottom:2px solid #1d1a12;display:inline-block;padding:0 12px;margin:6px 0 12px}
+.rules{display:grid;gap:12px;counter-reset:r}
+.rule{background:var(--desk);border:1px solid var(--line);border-radius:14px;padding:16px 18px 16px 64px;position:relative}
+.rule::before{counter-increment:r;content:counter(r);position:absolute;left:16px;top:14px;width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;font:700 18px/34px "IBM Plex Mono",monospace;text-align:center}
+.rule b{display:block;font-family:"Special Elite",monospace;font-weight:400;font-size:20px;color:var(--manila)}
+dialog{border:0;border-radius:16px;padding:0;max-width:min(640px,94vw);background:var(--paper);color:#1d1a12}
+dialog::backdrop{background:#000b}
+dialog .in{padding:24px}
+dialog table{width:100%;border-collapse:collapse;font-size:15px}
+dialog td{border-top:1px solid #ddd3bd;padding:8px 6px;vertical-align:top}
+dialog td code{font:700 18px "IBM Plex Mono",monospace;color:var(--red)}
+.row-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+footer{border-top:1px solid var(--line);padding:18px 0;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+footer button{font-size:14px;min-height:40px;padding:8px 14px}
+.shake{animation:sh .4s}
+@keyframes sh{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.glitch{animation:gl 2.4s infinite steps(1)}
+@keyframes gl{0%,92%{transform:none}93%{transform:translate(3px,-1px)}95%{transform:translate(-3px,1px)}97%{transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:860px){.intro,.mission,.win{grid-template-columns:minmax(0,1fr)}.intro{min-height:0}.side{position:static}}
+</style>
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <div class="brand">Operazione Cyber-Scudo</div>
+  <div class="codes" id="chips"></div>
+  <div class="timer" id="timer" aria-live="off">50:00</div>
+  <button class="ghost" id="pause" type="button">Pausa</button>
+  <button class="ghost" id="fs" type="button" title="Schermo intero">⛶</button>
+</div></header>
+<main><div class="wrap" id="app"><h1>Caricamento della missione…</h1></div></main>
+<footer><div class="wrap">
+  <span>Escape room di educazione digitale · 4 missioni · squadre da 3-4</span>
+  <span class="row-btns" style="margin:0">
+    <button class="ghost" id="teacher" type="button">Area docente</button>
+    <button class="ghost" id="reset" type="button">Nuova partita</button>
+  </span>
+</div></footer>
+
+<dialog id="dlg"><div class="in" id="dlgin"></div></dialog>
+
+<script>
+{
+const TOTAL = 50*60;
+const CODES = {1:'245',2:'739',3:'135',4:'426'};
+const FINAL = '1545';
+const NAMES = {1:'L’esca avvelenata',2:'Caccia alla bufala',3:'L’amo digitale',4:'La catena della fortuna'};
+const TOPIC = {1:'Clickbait',2:'Fake news',3:'Phishing',4:'Catene WhatsApp'};
+const KEY = 'cyberscudo-v1';
+
+const fresh = () => ({view:'intro',team:'',left:TOTAL,running:false,solved:{},hints:{},s1:[],s2:[],s3:[],chat:{},fwin:'',endLeft:null,errors:0});
+let S;
+const saved = (() => { try { return JSON.parse(localStorage.getItem(KEY)||'null') } catch(e){ return null } })();
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)) }catch(e){} }
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const app = $('app');
+
+/* ---------- Disegni ---------- */
+const glitchSVG = `<svg viewBox="0 0 520 400" role="img" aria-label="Mr. Glitch, l'hacker incappucciato, davanti al server della scuola">
+<rect width="520" height="400" rx="14" fill="#101820"/>
+<g opacity=".9">${Array.from({length:6},(_,i)=>`<rect x="${18+i*84}" y="40" width="70" height="300" rx="6" fill="#1b2835" stroke="#2e4254"/>`+Array.from({length:9},(_,j)=>`<rect x="${26+i*84}" y="${54+j*31}" width="54" height="20" rx="3" fill="#22323f"/><circle cx="${72+i*84}" cy="${64+j*31}" r="3" fill="${(i*3+j)%5===0?'#e2383f':(i+j)%3===0?'#e8cd93':'#3b5567'}"/>`).join('')).join('')}</g>
+<text x="260" y="28" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="13" fill="#e2383f">SERVER SCUOLA · ACCESSO NON AUTORIZZATO</text>
+<g class="glitch">
+<path d="M150 400 C150 300 190 250 260 250 C330 250 370 300 370 400Z" fill="#0b0f14" stroke="#e2383f" stroke-width="2"/>
+<path d="M175 250 C165 160 205 105 260 105 C315 105 355 160 345 250 C320 275 200 275 175 250Z" fill="#0b0f14" stroke="#e2383f" stroke-width="3"/>
+<path d="M205 245 C200 180 225 145 260 145 C295 145 320 180 315 245Z" fill="#1d2731"/>
+<rect x="222" y="182" width="24" height="12" fill="#e8cd93"/><rect x="274" y="182" width="24" height="12" fill="#e8cd93"/>
+<rect x="228" y="182" width="8" height="12" fill="#e2383f" transform="translate(4 0)"/><rect x="280" y="182" width="8" height="12" fill="#e2383f" transform="translate(4 0)"/>
+<path d="M232 220 h12 v6 h12 v-6 h12 v6 h12 v-6 h8" stroke="#e8cd93" stroke-width="4" fill="none"/>
+<rect x="198" y="198" width="124" height="6" fill="#8fd3ff" opacity=".35"/>
+<rect x="210" y="160" width="60" height="4" fill="#e2383f" opacity=".5"/>
+<rect x="200" y="330" width="120" height="70" rx="6" fill="#1d2731" stroke="#3b5567"/>
+<text x="260" y="372" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="18" fill="#e2383f">&gt; hack_</text>
+</g>
+<g font-family="Special Elite,monospace" font-size="20" fill="#e8cd93">
+<text x="34" y="380" transform="rotate(-6 34 380)">clic qui!!</text>
+<text x="396" y="120" transform="rotate(5 396 120)">inoltra a 10</text>
+<text x="380" y="372" transform="rotate(-3 380 372)">password?</text>
+<text x="40" y="112" transform="rotate(-4 40 112)">FALSO!</text>
+</g>
+</svg>`;
+
+function envSVG(n,done){
+  return `<svg viewBox="0 0 300 200" aria-hidden="true">
+  <rect x="4" y="10" width="292" height="184" rx="8" fill="${done?'#8a7c5c':'#e8cd93'}"/>
+  <path d="M4 18 L150 112 L296 18" fill="none" stroke="${done?'#6d6248':'#c9a861'}" stroke-width="3"/>
+  <path d="M4 194 L118 98 M296 194 L182 98" stroke="${done?'#6d6248':'#d4b677'}" stroke-width="2"/>
+  <text x="22" y="176" font-family="Special Elite,monospace" font-size="20" fill="#3b3220">BUSTA ${n}</text>
+  <text x="278" y="176" text-anchor="end" font-family="IBM Plex Mono,monospace" font-size="13" fill="#3b3220">${TOPIC[n].toUpperCase()}</text>
+  ${done
+   ? `<g transform="rotate(-12 150 100)"><rect x="40" y="72" width="220" height="56" rx="6" fill="none" stroke="#e2383f" stroke-width="5"/><text x="150" y="112" text-anchor="middle" font-family="Special Elite,monospace" font-size="30" fill="#e2383f">DISATTIVATA</text></g>`
+   : `<circle cx="150" cy="112" r="24" fill="#b3262c"/><circle cx="150" cy="112" r="16" fill="none" stroke="#7d161a" stroke-width="3"/><text x="150" y="119" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-weight="700" font-size="20" fill="#f7d6d6">${n}</text>`}
+  </svg>`;
+}
+const lockSVG = open => `<svg viewBox="0 -10 240 230" aria-hidden="true">
+<path d="${open?'M55 100 V62 a45 45 0 0 1 90 0 V40':'M55 100 V62 a45 45 0 0 1 90 0 V100'}" fill="none" stroke="${open?'#5bd69a':'#b7c0c8'}" stroke-width="16" ${open?'transform="translate(40 0)"':''}/>
+<rect x="30" y="96" width="140" height="112" rx="16" fill="${open?'#5bd69a':'#e2383f'}"/>
+<circle cx="100" cy="145" r="14" fill="#101820"/><rect x="94" y="150" width="12" height="32" rx="4" fill="#101820"/></svg>`;
+
+/* ---------- Dati missioni ---------- */
+const M1 = [
+ [4,'INCREDIBILE! Quello che succede se bevi acqua alle 3 di notte TI LASCERÀ SENZA PAROLE!'],
+ [7,'Scoperta una nuova specie di rana nella foresta amazzonica: è grande quanto un’unghia.'],
+ [2,'NON CREDERAI MAI a cosa ha fatto questo cane dopo aver visto il padrone! (IL VIDEO CHE FA PIANGERE IL WEB)'],
+ [9,'Allerta meteo per domani nel Nord Italia: previste piogge intense nel pomeriggio.'],
+ [5,'I 5 trucchi SEGRETI per avere monete infinite GRATIS nel tuo gioco preferito! Gli sviluppatori ti odiano!']
+];
+const M2 = [
+ ['Notizia 1','“Secondo l’ultimo rapporto ISTAT, aumenta il numero di ragazzi tra gli 11 e i 14 anni che leggono almeno un libro al mese.”','Fonte: Ansa.it · data: ieri'],
+ ['Notizia 2','“UFFICIALE: Da lunedì prossimo aboliti tutti i compiti a casa per legge in tutta Italia!”','Fonte: www.il-giornale-vero-news.altervista.org'],
+ ['Notizia 3','“ALLARME ROSSO! Se su WhatsApp ti arriva il messaggio ‘Ciao, posso chiederti un favore?’ NON rispondere, è un virus che cancellerà tutte le tue foto in 5 secondi! INOLTRA A 10 AMICI!”','Fonte: messaggio “Inoltrato molte volte” in una chat di gruppo'],
+ ['Notizia 4','“Clamoroso: trovato un meteorite fatto interamente di cioccolato fondente nel cortile di una scuola media!”','Fonte: Il Corriere della Risata (Sezione Satira)']
+];
+const M2T = [['Notizia vera, con fonte autorevole',0],['Falsa: catena di allarmismo senza prove',3],['Falsa: sito con indirizzo sospetto',7],['Falsa: articolo comico o satirico',9]];
+const M3 = [
+ [1,'Mittente','assistenza@netf1ix-sicurezza.xyz'],
+ [2,'Ricevuta','15:20 di oggi'],
+ [3,'Oggetto','URGENTE! Il tuo account verrà bloccato tra 15 minuti e dovrai pagare una multa!'],
+ [4,'Formato','Email di testo su sfondo bianco'],
+ [5,'Messaggio','Gentile cliente, clicca sul link qui sotto e inserisci subito la tua PASSWORD attuale e il PIN della carta dei tuoi genitori per sbloccare il profilo.']
+];
+const M4 = [
+ ['A','Per riceverli, inoltra questo messaggio a 10 contatti.',[[8,'Inoltro subito a tutti, così non perdo l’occasione'],[4,'Nessuno regala premi in cambio di inoltri: è una catena, non la inoltro'],[6,'Inoltro solo a 3 amici, per sicurezza']]],
+ ['B','Poi clicca su vbucks-gratis.xyz e inserisci email e password del tuo account.',[[5,'Clicco ma inserisco solo l’email, non la password'],[2,'Non clicco: le password non si danno a nessuno, nemmeno per un regalo'],[9,'Uso una password che non uso altrove']]],
+ ['C','⏰ Hai solo 2 ORE! Già 12.000 ragazzi li hanno ricevuti!',[[7,'Mi sbrigo, prima che finisca'],[6,'Riconosco i trucchi (fretta e “lo fanno tutti”), blocco il contatto e lo dico a un adulto'],[3,'Chiedo in chat chi l’ha già fatto']]]
+];
+const HINTS = {
+ 1:'I titoli veri dicono subito di cosa parla la notizia. Quelli clickbait cercano di incuriosirvi senza spiegarvi niente.',
+ 2:'Attenzione agli indirizzi web strani e ai messaggi che vi dicono di inoltrare subito a tutti per paura!',
+ 3:'Guardate bene come è scritto il nome dell’azienda nell’indirizzo… c’è qualcosa di strano al posto di una lettera! E nessuna azienda seria vi chiede mai la password.',
+ 4:'Un vero regalo non vi chiede mai di avvisare 10 amici, né la vostra password. E la fretta serve a non farvi ragionare.'
+};
+const TASK = {
+ 1:'Toccate i 3 titoli clickbait per segnarli in rosso, poi scrivete i loro numeri in ordine crescente.',
+ 2:'La Notizia 1 è vera. Per le altre tre scrivete la cifra del motivo, in ordine: Notizia 2, poi 3, poi 4.',
+ 3:'Toccate i 3 segnali di phishing nell’email, poi scrivete i loro numeri in ordine crescente.',
+ 4:'Per ogni parte del messaggio scegliete la reazione giusta. Le cifre delle reazioni giuste, in ordine A-B-C, formano il codice.'
+};
+
+/* ---------- Viste ---------- */
+function intro(){
+  return `<section class="intro">
+  <div>
+    <div class="stamp">Riservato · Cyber-polizia</div>
+    <h1>Attenzione, agenti della Cyber-polizia!</h1>
+    <p class="lead">Il pericoloso hacker <b>Mr. Glitch</b> ha preso il controllo del server della scuola. Se non lo fermate entro <b>50 minuti</b>, diffonderà notizie false, ci farà cliccare su link trappola e ruberà le password di tutti.</p>
+    <p>Dovete disattivare <b>4 scudi digitali</b>: Clickbait, Fake news, Phishing e Catene. Ogni missione vi darà un codice da 3 cifre. Alla fine li sommerete per sbloccare il Firewall.</p>
+    <form class="field" id="startf">
+      <label class="small" for="team" style="flex-basis:100%">Nome della squadra</label>
+      <input id="team" name="team" maxlength="40" placeholder="Es. Gli Antivirus" value="${esc(S.team)}" autocomplete="off">
+      <button class="red" type="submit">${S.running||S.left<TOTAL?'Riprendi la missione':'Inizia la missione'}</button>
+    </form>
+    <p class="small">Un dispositivo per squadra. Il tempo parte appena premete il pulsante.</p>
+  </div>
+  <div class="art">${glitchSVG}</div>
+  </section>`;
+}
+
+function hub(){
+  const n = Object.keys(S.solved).length;
+  return `<h2>Le buste sequestrate a Mr. Glitch</h2>
+  <p class="lead">Apritele nell’ordine che volete e annotate ogni codice: vi serviranno tutti per il Firewall.</p>
+  <div class="hub">${[1,2,3,4].map(i=>`<button class="env" type="button" data-go="m${i}" aria-label="Busta ${i}: ${TOPIC[i]}${S.solved[i]?', risolta':''}">
+    ${envSVG(i,S.solved[i])}
+    <span class="cap"><b>${NAMES[i]}</b><span class="small">${S.solved[i]?'Codice trovato: '+CODES[i]:'Missione da completare'}</span></span>
+  </button>`).join('')}</div>
+  <div class="hubfoot">
+    <div><h3 style="margin:0">Scudi disattivati: ${n} su 4</h3><span class="small">${n<4?'Il Firewall si apre solo quando avete tutti e 4 i codici.':'Avete tutti i codici. Andate al Firewall!'}</span></div>
+    <button class="red" type="button" data-go="fw" ${n<4?'disabled style="opacity:.45;cursor:not-allowed"':''}>Vai al Firewall finale</button>
+  </div>`;
+}
+
+function side(i){
+  const done = S.solved[i];
+  return `<aside class="side">
+   <div class="panel">
+    <p class="task">${TASK[i]}</p>
+    ${done
+     ? `<p class="msg good">Scudo disattivato! Codice ${i}: <span style="font-family:IBM Plex Mono,monospace;font-size:26px">${CODES[i]}</span></p>
+        <button type="button" data-go="hub">Torna all’hub</button>`
+     : `<form class="codein" id="codef" data-m="${i}">
+         <label class="small" for="code${i}" style="flex-basis:100%">Codice da 3 cifre</label>
+         <input id="code${i}" inputmode="numeric" pattern="[0-9]*" maxlength="3" autocomplete="off" placeholder="···">
+         <button class="red" type="submit">Verifica</button>
+        </form>
+        <div class="msg" id="msg" role="status"></div>`}
+   </div>
+   <div class="panel">
+    <button class="ghost" type="button" data-hint="${i}">💡 ${S.hints[i]?'Indizio':'Mostra un indizio'}</button>
+    ${S.hints[i]?`<div class="hint">${HINTS[i]}</div>`:''}
+   </div>
+  </aside>`;
+}
+
+function shell(i,body){
+  return `<button class="ghost back" type="button" data-go="hub">← Torna all’hub</button>
+  <section class="mission">
+   <div class="sheet"><div class="tag">BUSTA ${i} · ${TOPIC[i].toUpperCase()}</div><h2>Missione ${i}: ${NAMES[i]}</h2>${body}</div>
+   ${side(i)}
+  </section>`;
+}
+
+const m1 = () => shell(1, `<p>Mr. Glitch ha riempito la home page della scuola di titoli trappola. Quali sono quelli clickbait?</p>
+ ${M1.map(([n,t])=>`<button type="button" class="opt ${S.s1.includes(n)?'on':''}" data-s1="${n}" aria-pressed="${S.s1.includes(n)}"><span class="n">${n}</span><span>${t}</span><span class="mark">SOSPETTO</span></button>`).join('')}`);
+
+const m2 = () => shell(2, `<p>Quattro notizie girano in classe. Toccate ogni scheda per vedere da dove arriva, poi usate la tabella del fact-checker.</p>
+ <div class="news">${M2.map(([h,t,s],k)=>`<button type="button" class="card ${S.s2.includes(k)?'open':''}" data-s2="${k}"><span class="h">${h}</span><span>${t}</span><span class="more">Tocca per vedere la fonte</span><span class="src">${s}</span></button>`).join('')}</div>
+ <h3 style="margin-top:22px">Tabella del fact-checker</h3>
+ <table class="fc">${M2T.map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join('')}</table>`);
+
+const m3 = () => shell(3, `<p>Questa email è arrivata alla segreteria. Toccate le parti che vi sembrano un amo da pesca.</p>
+ <div class="mail"><div class="top">Posta in arrivo · 1 messaggio non letto</div>
+ ${M3.map(([n,k,v])=>`<button type="button" class="row ${S.s3.includes(n)?'on':''}" data-s3="${n}" aria-pressed="${S.s3.includes(n)}"><span class="n">${n}</span><span class="k">${k}</span><code>${v}</code></button>`).join('')}
+ </div>`);
+
+const m4 = () => shell(4, `<p>Mr. Glitch ha mandato questo messaggio in una chat di classe.</p>
+ <div class="chat">
+  <div class="chathead"><span class="av">3B</span><span>Chat della classe</span></div>
+  <div class="bub"><div class="who">+39 3•• ••• ••17</div>🎁 <b>COMPLEANNO DI FORTNITE!!</b> Per festeggiare regaliamo <b>5.000 V-Bucks GRATIS!</b><div class="tm">16:42</div></div>
+  ${M4.map(([p,t])=>`<div class="bub"><b>Parte ${p}:</b> ${t}<div class="tm">16:42</div></div>`).join('')}
+ </div>
+ ${M4.map(([p,t,opts])=>`<div class="part"><div class="lbl">REAZIONE ALLA PARTE ${p}</div>${opts.map(([n,o])=>`<button type="button" class="opt ${S.chat[p]===n?'on':''}" data-chat="${p}:${n}" aria-pressed="${S.chat[p]===n}"><span class="n">${n}</span><span>${o}</span><span class="mark">SCELTA</span></button>`).join('')}</div>`).join('')}`);
+
+function fw(){
+  const all = [1,2,3,4].every(i=>S.solved[i]);
+  return `<button class="ghost back" type="button" data-go="hub">← Torna all’hub</button>
+  <section class="fw">
+   <div class="lock">${lockSVG(false)}</div>
+   <h2>Il Firewall finale</h2>
+   <p class="lead">Per cacciare Mr. Glitch sommate i 4 codici. Il risultato è la password finale.</p>
+   <div class="sum">${[1,2,3,4].map(i=>`<span class="c ${S.solved[i]?'':'miss'}">${S.solved[i]?CODES[i]:'???'}</span>`).join('<span>+</span>')}<span>=</span><span>?</span></div>
+   ${all?'':'<p class="msg bad">Vi mancano ancora dei codici: tornate all’hub.</p>'}
+   <div class="screen" id="fwscreen" aria-live="polite">${esc(S.fwin)||'····'}</div>
+   <div class="pad" id="pad">${[1,2,3,4,5,6,7,8,9].map(d=>`<button type="button" data-k="${d}">${d}</button>`).join('')}<button type="button" data-k="del" aria-label="Cancella">⌫</button><button type="button" data-k="0">0</button><button type="button" class="go" data-k="ok">ENTRA</button></div>
+   <div class="msg" id="msg" role="status"></div>
+  </section>`;
+}
+
+function win(){
+  const used = TOTAL - (S.endLeft ?? S.left);
+  const mm = Math.floor(Math.max(0,used)/60), ss = Math.max(0,used)%60;
+  const late = (S.endLeft ?? S.left) <= 0;
+  const nh = Object.keys(S.hints).length;
+  return `<section class="win">
+   <div>
+    <div class="cert">
+     <div class="lock">${lockSVG(true)}</div>
+     <h2>Server salvo! Mr. Glitch è stato sconfitto.</h2>
+     <p>Si certifica che la squadra</p>
+     <div class="team">${esc(S.team||'Senza nome')}</div>
+     <p>è ufficialmente composta da <b>Agenti Cyber-Sicuri</b>.</p>
+     <p class="small" style="color:#5c5340">Tempo impiegato: ${mm} min ${String(ss).padStart(2,'0')} s${late?' (oltre il limite)':''} · Indizi usati: ${nh} · Tentativi sbagliati: ${S.errors}</p>
+    </div>
+    <p class="small" style="margin-top:12px">Fate uno screenshot di questo attestato per conservarlo.</p>
+   </div>
+   <div>
+    <h2>Le 4 regole d’oro</h2>
+    <div class="rules">
+     <div class="rule"><b>Contro il clickbait</b>Non abboccare all’amo. Se un titolo urla o promette cose impossibili, serve solo a far guadagnare clic.</div>
+     <div class="rule"><b>Contro le fake news</b>Controlla sempre chi parla. Guarda data, sito e se ne parlano anche fonti ufficiali.</div>
+     <div class="rule"><b>Contro il phishing</b>Diffida dell’urgenza e controlla l’indirizzo lettera per lettera. Non dare mai la password.</div>
+     <div class="rule"><b>Contro le catene</b>Se ti dicono “inoltra a tutti per vincere”, fermati. Nessuno regala premi per un inoltro. Non cliccare, non condividere, avvisa un adulto.</div>
+    </div>
+   </div>
+  </section>`;
+}
+
+const VIEWS = {intro,hub,m1,m2,m3,m4,fw,win};
+
+/* ---------- Render e logica ---------- */
+function render(focusSel){
+  app.innerHTML = VIEWS[S.view]();
+  $('chips').innerHTML = [1,2,3,4].map(i=>`<span class="chip ${S.solved[i]?'on':''}" title="Codice ${i}">${S.solved[i]?CODES[i]:'···'}</span>`).join('');
+  tick(true);
+  snap();
+  if(focusSel){ const f = app.querySelector(focusSel); f && f.focus(); }
+}
+function go(v){ S.view=v; render(); window.scrollTo(0,0); }
+
+function fmt(s){ s=Math.max(0,s); return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0'); }
+function tick(only){
+  if(!only && S.running && S.view!=='win' && S.view!=='intro'){ S.left--; if(S.left%10===0) snap(); }
+  const t=$('timer');
+  if(S.left<=0){ t.textContent='TEMPO SCADUTO'; t.classList.add('low'); }
+  else { t.textContent=fmt(S.left); t.classList.toggle('low',S.left<=300); }
+  $('pause').textContent = S.running?'Pausa':'Avvia';
+  $('pause').hidden = S.view==='intro'||S.view==='win';
+}
+setInterval(()=>tick(false),1000);
+
+function snap(){ save(); }
+
+function fail(el,txt){
+  const m=$('msg'); if(m){ m.className='msg bad'; m.textContent=txt; }
+  S.errors++; save();
+  if(el){ el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); }
+}
+
+app.addEventListener('submit',e=>{
+  e.preventDefault();
+  if(e.target.id==='startf'){
+    S.team = $('team').value.trim();
+    S.running = true; go('hub'); return;
+  }
+  if(e.target.id==='codef'){
+    const i = +e.target.dataset.m, inp = $('code'+i), v = inp.value.replace(/\D/g,'');
+    if(v.length!==3){ fail(inp,'Il codice ha 3 cifre.'); return; }
+    if(v===CODES[i]){ S.solved[i]=true; render(); }
+    else { fail(inp,'Accesso negato! Ricontrollate la missione.'); inp.select(); }
+  }
+});
+
+app.addEventListener('click',e=>{
+  const b = e.target.closest('button'); if(!b) return;
+  const d = b.dataset;
+  if(d.go){ go(d.go); return; }
+  if(d.hint){ S.hints[d.hint]=true; render('[data-hint]'); return; }
+  if(d.s1){ const n=+d.s1; S.s1 = S.s1.includes(n)?S.s1.filter(x=>x!==n):[...S.s1,n]; render(`[data-s1="${n}"]`); return; }
+  if(d.s2){ const k=+d.s2; if(!S.s2.includes(k)) S.s2=[...S.s2,k]; render(`[data-s2="${k}"]`); return; }
+  if(d.s3){ const n=+d.s3; S.s3 = S.s3.includes(n)?S.s3.filter(x=>x!==n):[...S.s3,n]; render(`[data-s3="${n}"]`); return; }
+  if(d.chat){ const [p,n]=d.chat.split(':'); S.chat[p]=+n; render(`[data-chat="${d.chat}"]`); return; }
+  if(d.k){
+    if(d.k==='del') S.fwin=S.fwin.slice(0,-1);
+    else if(d.k==='ok'){
+      if(S.fwin===FINAL){ S.endLeft=S.left; S.running=false; S.view='win'; render(); window.scrollTo(0,0); return; }
+      S.fwin=''; $('fwscreen').textContent='····'; fail($('fwscreen'),'Accesso negato! Ricontrollate i codici.'); return;
+    }
+    else if(S.fwin.length<4) S.fwin+=d.k;
+    $('fwscreen').textContent=S.fwin||'····'; save(); return;
+  }
+});
+
+document.addEventListener('keydown',e=>{
+  if(S.view!=='fw'||e.target.tagName==='INPUT') return;
+  if(/^[0-9]$/.test(e.key)) app.querySelector(`[data-k="${e.key}"]`)?.click();
+  else if(e.key==='Backspace') app.querySelector('[data-k="del"]')?.click();
+  else if(e.key==='Enter') app.querySelector('[data-k="ok"]')?.click();
+});
+
+$('pause').addEventListener('click',()=>{ S.running=!S.running; tick(true); save(); });
+$('fs').addEventListener('click',async()=>{
+  try{ document.fullscreenElement ? await document.exitFullscreen() : await document.documentElement.requestFullscreen(); }catch(err){}
+});
+
+const dlg=$('dlg');
+function openDlg(html){ $('dlgin').innerHTML=html; try{ dlg.showModal(); }catch(err){ dlg.setAttribute('open',''); } }
+dlg.addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  if(b.dataset.x==='close') dlg.close();
+  if(b.dataset.x==='show'){ $('sol').hidden=false; b.remove(); }
+  if(b.dataset.x==='reset'){ S=fresh(); save(); dlg.close(); render(); }
+  if(b.dataset.x==='addtime'){ S.left+=300; tick(true); save(); b.textContent='+5 minuti aggiunti'; }
+});
+$('teacher').addEventListener('click',()=>openDlg(`<h3>Area docente</h3>
+ <p>Non proiettate questa finestra alla classe.</p>
+ <div class="row-btns" style="margin:0 0 14px"><button type="button" class="red" data-x="show">Mostra le soluzioni</button><button type="button" data-x="addtime">+5 minuti</button><button type="button" class="ghost" style="color:#1d1a12;border-color:#cfc6b0" data-x="close">Chiudi</button></div>
+ <div id="sol" hidden><table>
+  <tr><td>Missione 1</td><td>Clickbait: titoli 2, 4, 5</td><td><code>245</code></td></tr>
+  <tr><td>Missione 2</td><td>N2 sito sospetto (7), N3 catena (3), N4 satira (9)</td><td><code>739</code></td></tr>
+  <tr><td>Missione 3</td><td>Mittente falso (1), urgenza (3), richiesta di password e PIN (5)</td><td><code>135</code></td></tr>
+  <tr><td>Missione 4</td><td>A: non inoltro (4), B: non clicco (2), C: blocco e avviso un adulto (6)</td><td><code>426</code></td></tr>
+  <tr><td>Firewall</td><td>245 + 739 + 135 + 426</td><td><code>1545</code></td></tr>
+ </table>
+ <p style="margin-top:14px"><b>Debriefing (ultimi 10 minuti).</b> Chiedete alla classe: “Vi è mai arrivato un messaggio così?”. Spesso emergono esempi reali, come finti buoni, “inoltra o ti succede qualcosa” o premi in monete di gioco.</p></div>`));
+$('reset').addEventListener('click',()=>openDlg(`<h3>Nuova partita?</h3><p>Codici, scelte e timer di questo dispositivo tornano all’inizio.</p>
+ <div class="row-btns"><button type="button" class="red" data-x="reset">Ricomincia</button><button type="button" class="ghost" style="color:#1d1a12;border-color:#cfc6b0" data-x="close">Annulla</button></div>`));
+
+/* ---------- Avvio, con ripristino dello stato ---------- */
+function start(data){
+  S = Object.assign(fresh(), (data && data.view) ? data : (saved || {}));
+  render();
+}
+window.claude?.hot?.snapshot?.(()=>S);
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+}
+</script>
+</body>
+</html>
